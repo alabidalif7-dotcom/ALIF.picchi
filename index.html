@@ -1,19 +1,22 @@
 <!DOCTYPE html><html lang="en"><head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050816">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050816"><meta name="description"
+      content="Alif Al Abid - Personal Portfolio Website">
 
-<meta name="description" content="Alif Al Abid - Personal Portfolio">
+<title>Alif Al Abid | Portfolio</title>
 
-<title>Alif Al Abid | Personal Portfolio</title>
+<!-- CSS -->
+<link rel="stylesheet" href="./css/style.css">
 
-<link rel="stylesheet" href="css/style.css">
+<!-- JavaScript -->
+<script src="./js/script.js" defer></script>
 
 </head><body><!-- Background Video -->
-
-<div class="video-bg">
+<div class="video-background">
 
     <video autoplay muted loop playsinline preload="metadata">
-        <source src="assets/video/background.mp4" type="video/mp4">
+        <source src="./assets/video/background.mp4" type="video/mp4">
     </video>
 
     <div class="video-overlay"></div>
@@ -22,142 +25,133 @@
 
 
 <!-- Loading Screen -->
-
 <div class="loader" id="loader">
 
-    <div class="loader-circle"></div>
+    <div class="loader-ring"></div>
 
     <h2>ALIF<span>.</span></h2>
 
-    <p>INITIALIZING PORTFOLIO...</p>
+    <p>INITIALIZING PORTFOLIO</p>
 
 </div>
 
 
 <!-- Navigation -->
+<header class="navbar">
 
-<header class="header">
-
-    <a href="#home" class="brand">
+    <a href="#home" class="logo">
         ALIF<span>.</span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false">
-        ☰
-    </button>
 
     <nav class="navigation" id="navigation">
 
         <a href="#home">Home</a>
-
         <a href="#about">About</a>
-
         <a href="#interests">Interests</a>
-
         <a href="#contact">Contact</a>
 
     </nav>
 
-    <div class="header-status">
+    <div class="online-status">
         <span></span> ONLINE
     </div>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
 
 </header>
 
 
-<!-- Main Hero -->
-
 <main>
 
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
         <div class="hero-content">
 
-            <div class="hero-tag">
+            <div class="welcome-tag">
                 <span></span>
                 WELCOME TO MY DIGITAL WORLD
             </div>
 
             <h1>
-
                 I'M
-
-                <span class="name">
-                    ALIF AL ABID
-                </span>
-
+                <span class="gradient-name">ALIF AL ABID</span>
             </h1>
 
             <h2>
-                Student <span class="divider">/</span>
-                <span id="typing"></span>
+                Student <span class="slash">/</span>
+                <span id="typing">Creative Thinker</span>
             </h2>
 
             <p class="hero-description">
-
                 Hello! I'm Alif Al Abid from Bangladesh.
                 Welcome to my personal portfolio.
-                Explore my interests, personality and digital world.
-
+                Explore my interests, creativity and digital world.
             </p>
-
 
             <div class="hero-buttons">
 
                 <a href="#about" class="btn-primary">
-                    Explore Profile <span>↗</span>
+                    Explore Profile ↗
                 </a>
 
-                <a href="#interests" class="btn-outline">
+                <a href="#interests" class="btn-secondary">
                     My Interests
                 </a>
 
             </div>
 
+            <div class="hero-footer">
 
-            <div class="hero-bottom">
+                <span>MY WORLD</span>
 
-                <div class="hero-social">
+                <div class="footer-line"></div>
 
-                    <span>MY WORLD</span>
-
-                    <div class="social-line"></div>
-
-                    <span>BANGLADESH 🇧🇩</span>
-
-                </div>
+                <span>BANGLADESH 🇧🇩</span>
 
             </div>
 
         </div>
 
 
-        <!-- Profile Scanner -->
-
+        <!-- PROFILE SCANNER -->
         <div class="profile-area">
 
-            <div class="scanner-ring ring-one"></div>
+            <div class="outer-ring"></div>
+            <div class="middle-ring"></div>
 
-            <div class="scanner-ring ring-two"></div>
+            <div class="profile-card">
 
-            <div class="profile-box">
+                <div class="scanner-header">
 
-                <div class="profile-top">
                     <span>PROFILE SCANNER</span>
-                    <span class="scan-status">ACTIVE</span>
+
+                    <span class="active-status">
+                        ● ACTIVE
+                    </span>
+
                 </div>
+
 
                 <div class="profile-image-box">
 
                     <img
-                        src="assets/images/profile.jpg"
-                        alt="Alif Al Abid Profile"
+                        src="./assets/images/profile.jpg"
+                        alt="Alif Al Abid"
                         class="profile-image"
+                        onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';"
                     >
 
-                    <div class="scan-beam"></div>
+                    <div class="profile-fallback" id="profileFallback">
+                        ALIF
+                    </div>
+
+                    <div class="scan-line"></div>
 
                     <div class="corner top-left"></div>
                     <div class="corner top-right"></div>
@@ -165,6 +159,7 @@
                     <div class="corner bottom-right"></div>
 
                 </div>
+
 
                 <div class="profile-details">
 
@@ -177,12 +172,12 @@
             </div>
 
 
-            <div class="floating-card card-top">
-                <span>✦</span> CREATIVE MIND
+            <div class="floating-card floating-one">
+                ✦ CREATIVE MIND
             </div>
 
-            <div class="floating-card card-bottom">
-                <span>⚡</span> DIGITAL EXPLORER
+            <div class="floating-card floating-two">
+                ⚡ DIGITAL EXPLORER
             </div>
 
         </div>
@@ -190,8 +185,7 @@
     </section>
 
 
-    <!-- About Section -->
-
+    <!-- ABOUT SECTION -->
     <section class="section" id="about">
 
         <div class="section-heading">
@@ -200,28 +194,26 @@
 
             <h2>WHO IS <strong>ALIF?</strong></h2>
 
-            <p>
-                A little introduction about myself.
-            </p>
+            <p>A little introduction about myself.</p>
 
         </div>
 
 
-        <div class="about-grid">
+        <div class="about-layout">
 
-            <div class="about-text">
+            <div class="about-description">
 
-                <div class="about-number">01</div>
+                <span class="about-number">01</span>
 
                 <h3>My Introduction</h3>
 
                 <p>
                     My name is Alif Al Abid.
                     I am from Bangladesh and currently studying
-                    in Class Seven at Mugda Ideal School and College.
+                    in Class Seven.
 
-                    I enjoy learning new things and exploring
-                    technology, sports and gaming.
+                    I enjoy exploring technology, learning new
+                    things, playing football and gaming.
                 </p>
 
             </div>
@@ -235,28 +227,18 @@
                 </div>
 
                 <div class="info-card">
-                    <span>DATE OF BIRTH</span>
-                    <h3>30 September 2011</h3>
-                </div>
-
-                <div class="info-card">
                     <span>AGE</span>
-                    <h3 id="age">--</h3>
+                    <h3 id="age">15 Years Old</h3>
                 </div>
 
                 <div class="info-card">
                     <span>COUNTRY</span>
-                    <h3>Bangladesh</h3>
+                    <h3>Bangladesh 🇧🇩</h3>
                 </div>
 
                 <div class="info-card">
                     <span>EDUCATION</span>
                     <h3>Class Seven</h3>
-                </div>
-
-                <div class="info-card">
-                    <span>SCHOOL</span>
-                    <h3>Mugda Ideal School and College</h3>
                 </div>
 
             </div>
@@ -266,8 +248,7 @@
     </section>
 
 
-    <!-- Interests -->
-
+    <!-- INTERESTS SECTION -->
     <section class="section interests-section" id="interests">
 
         <div class="section-heading">
@@ -276,9 +257,7 @@
 
             <h2>THINGS I <strong>LOVE.</strong></h2>
 
-            <p>
-                A few things that make my world interesting.
-            </p>
+            <p>Some of my favorite things.</p>
 
         </div>
 
@@ -293,7 +272,7 @@
 
                 <h3>Blue</h3>
 
-                <p>My Favorite Color</p>
+                <p>Favorite Color</p>
 
             </div>
 
@@ -306,7 +285,7 @@
 
                 <h3>Football</h3>
 
-                <p>My Favorite Sport</p>
+                <p>Favorite Sport</p>
 
             </div>
 
@@ -319,7 +298,7 @@
 
                 <h3>Free Fire</h3>
 
-                <p>My Favorite Game</p>
+                <p>Favorite Game</p>
 
             </div>
 
@@ -328,18 +307,18 @@
     </section>
 
 
-    <!-- Contact -->
-
+    <!-- CONTACT SECTION -->
     <section class="section contact-section" id="contact">
 
         <div class="section-heading">
 
-            <span>03 / CONNECT</span>
+            <span>03 / THANK YOU</span>
 
             <h2>THANKS FOR <strong>VISITING.</strong></h2>
 
             <p>
-                Welcome to my little corner of the internet.
+                Welcome to my digital world.
+                Thanks for exploring my portfolio.
             </p>
 
         </div>
@@ -353,25 +332,21 @@
 </main>
 
 
-<!-- Footer -->
-
+<!-- FOOTER -->
 <footer>
 
-    <div class="footer-logo">
+    <a href="#home" class="footer-logo">
         ALIF<span>.</span>
-    </div>
+    </a>
 
-    <p>
-        Designed with creativity by Alif Al Abid.
-    </p>
+    <p>Designed with creativity by Alif Al Abid.</p>
 
     <p class="copyright">
-        © <span id="year"></span> All Rights Reserved.
+        © <span id="year"></span> Alif Al Abid.
+        All Rights Reserved.
     </p>
 
 </footer>
 
-
-<script src="js/script.js"></script>
-
-</body></html>
+</body>
+</html>
