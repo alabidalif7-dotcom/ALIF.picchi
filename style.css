@@ -543,3 +543,16 @@ footer a {
     }
 
 }
+
+.navbar nav a.active {
+    color: #d8b98c;
+}
+
+.profile-area {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.profile-area.show {
+    opacity: 1;
+}
