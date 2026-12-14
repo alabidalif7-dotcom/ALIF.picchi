@@ -210,6 +210,15 @@ h1, h2 {
 }
 .education-card p, .education-card small { color: #aaa197; }
 
+.edu-img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-top: 16px;
+    border: 1px solid rgba(211,176,127,0.35);
+}
+
 .birthday-date { margin-top: 35px; }
 .birthday-date > span { font-size: 11px; letter-spacing: 3px; color: #c9a77a; }
 .birthday-date h3 {
@@ -276,6 +285,7 @@ footer a { color: #c9a77a; text-decoration: none; }
     .small-info { margin-top: 25px; font-size: 8px; }
     .photo-caption { font-size: 8px; }
     .info-list { grid-template-columns: 1fr; }
+    .edu-img { height: 140px; }
     footer { padding: 22px 7%; font-size: 9px; }
 }
 
@@ -307,6 +317,7 @@ footer a { color: #c9a77a; text-decoration: none; }
 
 <main>
 
+    <!-- HOME -->
     <section class="slide hero" id="home">
         <div class="content">
             <span class="eyebrow">WELCOME TO MY WORLD</span>
@@ -323,6 +334,7 @@ footer a { color: #c9a77a; text-decoration: none; }
         </div>
     </section>
 
+    <!-- ABOUT -->
     <section class="slide" id="about">
         <div class="content">
             <span class="eyebrow">GET TO KNOW ME</span>
@@ -345,21 +357,18 @@ footer a { color: #c9a77a; text-decoration: none; }
         </div>
     </section>
 
+    <!-- EDUCATION -->
     <section class="slide" id="education">
         <div class="content">
             <span class="eyebrow">MY ACADEMIC JOURNEY</span>
             <h2>My <span class="highlight">Education.</span></h2>
+
             <div class="education-card">
-                <span>01 — CURRENT</span>
+                <span>CURRENT</span>
                 <h3>Mugda Ideal School and College</h3>
                 <p>Class: Seven</p>
                 <small>Academic Year: 2026</small>
-            </div>
-            <div class="education-card">
-                <span>02 — PREVIOUS</span>
-                <h3>Previous Institution</h3>
-                <p>Previous Academic Level</p>
-                <small>Passing Year: 2024</small>
+                <img class="edu-img" src="assets/school.jpg" alt="Mugda Ideal School and College">
             </div>
         </div>
         <div class="profile-area">
@@ -368,6 +377,7 @@ footer a { color: #c9a77a; text-decoration: none; }
         </div>
     </section>
 
+    <!-- BIRTHDAY -->
     <section class="slide" id="birthday">
         <div class="content">
             <span class="eyebrow">A SPECIAL DAY</span>
@@ -384,6 +394,7 @@ footer a { color: #c9a77a; text-decoration: none; }
         </div>
     </section>
 
+    <!-- DREAMS -->
     <section class="slide" id="dreams">
         <div class="content">
             <span class="eyebrow">LOOKING FORWARD</span>
@@ -397,6 +408,7 @@ footer a { color: #c9a77a; text-decoration: none; }
         </div>
     </section>
 
+    <!-- CONTACT -->
     <section class="slide" id="contact">
         <div class="content">
             <span class="eyebrow">LET'S CONNECT</span>
@@ -453,4 +465,4 @@ if (footerText) {
 </script>
 
 </body>
-</html>
+            </html>
