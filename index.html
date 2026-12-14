@@ -1,456 +1,377 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050816">
+
+<meta name="description" content="Alif Al Abid - Personal Portfolio">
+
 <title>Alif Al Abid | Personal Portfolio</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+</head><body><!-- Background Video -->
 
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+<div class="video-bg">
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background: #100f0d;
-    color: #f5f0e8;
-    overflow-x: hidden;
-}
+    <video autoplay muted loop playsinline preload="metadata">
+        <source src="assets/video/background.mp4" type="video/mp4">
+    </video>
 
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-        linear-gradient(90deg, rgba(12,11,10,0.96), rgba(18,15,13,0.70)),
-        url('assets/background.jpg');
-    background-size: cover;
-    background-position: center;
-    transform: scale(1.04);
-    animation: backgroundZoom 20s ease-in-out infinite alternate;
-}
+    <div class="video-overlay"></div>
 
-.overlay {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(circle at 75% 50%, rgba(190,145,90,0.12), transparent 40%);
-}
+</div>
 
-@keyframes backgroundZoom {
-    from { transform: scale(1.04); }
-    to { transform: scale(1.12); }
-}
 
-.navbar {
-    width: 100%;
-    height: 85px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: fixed;
-    top: 0;
-    z-index: 100;
-    background: rgba(15,14,12,0.55);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-}
+<!-- Loading Screen -->
 
-.logo {
-    color: #fff;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-decoration: none;
-    font-size: 18px;
-}
-.logo span { color: #c5a477; }
+<div class="loader" id="loader">
 
-.navbar nav { display: flex; gap: 30px; }
-.navbar nav a {
-    color: #bcb7af;
-    text-decoration: none;
-    font-size: 13px;
-    transition: 0.3s;
-}
-.navbar nav a:hover { color: #d8b98c; }
-.navbar nav a.active { color: #d8b98c; }
+    <div class="loader-circle"></div>
 
-.slide {
-    min-height: 100svh;
-    width: 100%;
-    padding: 120px 10% 60px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 60px;
-    scroll-margin-top: 0;
-    scroll-snap-align: start;
-}
+    <h2>ALIF<span>.</span></h2>
 
-.content { max-width: 600px; animation: fadeUp 1s ease both; }
+    <p>INITIALIZING PORTFOLIO...</p>
 
-.eyebrow {
-    display: inline-block;
-    color: #c6a77d;
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
-}
+</div>
 
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 6vw, 85px);
-    font-weight: 400;
-    line-height: 1.15;
-    margin-bottom: 25px;
-}
 
-.highlight { color: #c9a77a; font-style: italic; }
+<!-- Navigation -->
 
-.content > p {
-    color: #b8b1a8;
-    font-size: 15px;
-    line-height: 2;
-    max-width: 480px;
-    margin-bottom: 18px;
-}
+<header class="header">
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-    padding: 15px 25px;
-    margin-top: 22px;
-    color: #17130f;
-    background: #c9a77a;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-.btn:hover { background: #f0d2a7; transform: translateY(-4px); }
-.btn span { font-size: 18px; }
+    <a href="#home" class="brand">
+        ALIF<span>.</span>
+    </a>
 
-.profile-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.8s ease;
-}
-.profile-area.show { opacity: 1; }
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+    </button>
 
-.profile-frame {
-    width: min(100%, 380px);
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border: 1px solid rgba(211,176,127,0.45);
-    padding: 10px;
-    background: rgba(255,255,255,0.03);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
-}
+    <nav class="navigation" id="navigation">
 
-.profile-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(0.85);
-    transition: transform 0.7s ease;
-}
-.profile-frame:hover img { transform: scale(1.05); }
-
-.photo-caption {
-    margin-top: 20px;
-    font-size: 10px;
-    letter-spacing: 4px;
-    color: #a59b8e;
-}
-
-.small-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 50px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #91887d;
-}
-
-.info-list {
-    list-style: none;
-    margin: 24px 0 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 28px;
-}
-.info-list li { display: flex; flex-direction: column; gap: 2px; }
-.info-list li span { font-size: 12px; letter-spacing: 2px; opacity: 0.7; }
-.info-list li strong { font-size: 18px; font-weight: 600; }
-
-.education-card {
-    padding: 22px;
-    margin-top: 15px;
-    border-left: 2px solid #c9a77a;
-    background: rgba(255,255,255,0.045);
-    transition: 0.3s;
-}
-.education-card:hover { background: rgba(201,167,122,0.10); transform: translateX(8px); }
-.education-card span { color: #c9a77a; font-size: 10px; letter-spacing: 2px; }
-.education-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    margin: 12px 0;
-}
-.education-card p, .education-card small { color: #aaa197; }
-
-.edu-img {
-    display: block;
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    margin-top: 16px;
-    border: 1px solid rgba(211,176,127,0.35);
-}
-
-.birthday-date { margin-top: 35px; }
-.birthday-date > span { font-size: 11px; letter-spacing: 3px; color: #c9a77a; }
-.birthday-date h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 5vw, 60px);
-    margin: 18px 0;
-}
-.birthday-date h3 span { color: #c9a77a; }
-.birthday-date p { color: #aaa197; }
-
-blockquote {
-    margin-top: 30px;
-    padding-left: 20px;
-    border-left: 2px solid #c9a77a;
-    color: #d3b995;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 20px;
-    line-height: 1.6;
-}
-
-footer {
-    padding: 25px 10%;
-    display: flex;
-    justify-content: space-between;
-    background: #0b0a09;
-    color: #8d857b;
-    font-size: 12px;
-}
-footer a { color: #c9a77a; text-decoration: none; }
-
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 900px) {
-    .slide { padding: 120px 6% 60px; gap: 30px; }
-    .profile-frame { max-width: 300px; }
-    .navbar { padding: 0 5%; }
-    .navbar nav { gap: 15px; }
-}
-
-@media (max-width: 650px) {
-    .navbar { height: 70px; padding: 0 5%; }
-    .logo { font-size: 14px; }
-    .navbar nav { gap: 13px; overflow-x: auto; }
-    .navbar nav a { font-size: 10px; white-space: nowrap; }
-    .slide {
-        min-height: 100svh;
-        padding: 105px 7% 45px;
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-    .content { order: 1; }
-    .profile-area { order: 2; }
-    h1, h2 { font-size: clamp(42px, 11vw, 60px); }
-    .content > p { font-size: 13px; }
-    .profile-frame { width: min(65vw, 260px); }
-    .small-info { margin-top: 25px; font-size: 8px; }
-    .photo-caption { font-size: 8px; }
-    .info-list { grid-template-columns: 1fr; }
-    .edu-img { height: 140px; }
-    footer { padding: 22px 7%; font-size: 9px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-<div class="overlay"></div>
-
-<header class="navbar">
-    <a href="#home" class="logo">MY<span>.</span>PROFILE</a>
-    <nav>
         <a href="#home">Home</a>
+
         <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#birthday">Birthday</a>
+
+        <a href="#interests">Interests</a>
+
         <a href="#contact">Contact</a>
+
     </nav>
+
+    <div class="header-status">
+        <span></span> ONLINE
+    </div>
+
 </header>
+
+
+<!-- Main Hero -->
 
 <main>
 
-    <section class="slide hero" id="home">
-        <div class="content">
-            <span class="eyebrow">WELCOME TO MY WORLD</span>
-            <h1>Hello,<br>I'm <span class="highlight">Alif Al Abid.</span></h1>
-            <p>A student from Bangladesh with dreams, curiosity and a passion for learning.</p>
-            <a href="#about" class="btn">Discover More <span>↗</span></a>
-            <div class="small-info">
-                <span>STUDENT</span><span>•</span><span>DREAMER</span><span>•</span><span>EXPLORER</span>
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <span></span>
+                WELCOME TO MY DIGITAL WORLD
             </div>
-        </div>
-        <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">A LITTLE ABOUT ME — 01</span>
-        </div>
-    </section>
 
-    <section class="slide" id="about">
-        <div class="content">
-            <span class="eyebrow">GET TO KNOW ME</span>
-            <h2>About <span class="highlight">Me.</span></h2>
-            <p>My name is Alif Al Abid. I am a student from Bangladesh who believes in learning, exploring new things and building a better future.</p>
-            <p>Every day is a new opportunity to learn, grow and discover something meaningful.</p>
-            <ul class="info-list">
-                <li><span>FULL NAME</span><strong>Alif Al Abid</strong></li>
-                <li><span>AGE</span><strong>15</strong></li>
-                <li><span>FROM</span><strong>Bangladesh</strong></li>
-                <li><span>HEIGHT</span><strong>5.5</strong></li>
-                <li><span>FAVORITE COLOR</span><strong>Blue</strong></li>
-                <li><span>FAVORITE SPORT</span><strong>Football</strong></li>
-                <li><span>FAVORITE GAME</span><strong>Free Fire</strong></li>
-            </ul>
-        </div>
-        <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">MY PERSONAL STORY — 02</span>
-        </div>
-    </section>
+            <h1>
 
-    <section class="slide" id="education">
-        <div class="content">
-            <span class="eyebrow">MY ACADEMIC JOURNEY</span>
-            <h2>My <span class="highlight">Education.</span></h2>
-            <div class="education-card">
-                <span>CURRENT</span>
-                <h3>Mugda Ideal School and College</h3>
-                <p>Class: Seven</p>
-                <small>Academic Year: 2026</small>
-                <img class="edu-img" src="assets/school.jpg" alt="Mugda Ideal School and College">
+                I'M
+
+                <span class="name">
+                    ALIF AL ABID
+                </span>
+
+            </h1>
+
+            <h2>
+                Student <span class="divider">/</span>
+                <span id="typing"></span>
+            </h2>
+
+            <p class="hero-description">
+
+                Hello! I'm Alif Al Abid from Bangladesh.
+                Welcome to my personal portfolio.
+                Explore my interests, personality and digital world.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="btn-primary">
+                    Explore Profile <span>↗</span>
+                </a>
+
+                <a href="#interests" class="btn-outline">
+                    My Interests
+                </a>
+
             </div>
-        </div>
-        <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">THE JOURNEY — 03</span>
-        </div>
-    </section>
 
-    <section class="slide" id="birthday">
-        <div class="content">
-            <span class="eyebrow">A SPECIAL DAY</span>
-            <h2>Born to <span class="highlight">Dream.</span></h2>
-            <div class="birthday-date">
-                <span>MY BIRTHDAY</span>
-                <h3>30 <span>/</span> September <span>/</span> 2011</h3>
-                <p>A beautiful beginning of my story.</p>
+
+            <div class="hero-bottom">
+
+                <div class="hero-social">
+
+                    <span>MY WORLD</span>
+
+                    <div class="social-line"></div>
+
+                    <span>BANGLADESH 🇧🇩</span>
+
+                </div>
+
             </div>
+
         </div>
+
+
+        <!-- Profile Scanner -->
+
         <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">MY BIRTHDAY — 04</span>
+
+            <div class="scanner-ring ring-one"></div>
+
+            <div class="scanner-ring ring-two"></div>
+
+            <div class="profile-box">
+
+                <div class="profile-top">
+                    <span>PROFILE SCANNER</span>
+                    <span class="scan-status">ACTIVE</span>
+                </div>
+
+                <div class="profile-image-box">
+
+                    <img
+                        src="assets/images/profile.jpg"
+                        alt="Alif Al Abid Profile"
+                        class="profile-image"
+                    >
+
+                    <div class="scan-beam"></div>
+
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+
+                </div>
+
+                <div class="profile-details">
+
+                    <h3>ALIF AL ABID</h3>
+
+                    <p>STUDENT • BANGLADESH</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card card-top">
+                <span>✦</span> CREATIVE MIND
+            </div>
+
+            <div class="floating-card card-bottom">
+                <span>⚡</span> DIGITAL EXPLORER
+            </div>
+
         </div>
+
     </section>
 
-    <section class="slide" id="dreams">
-        <div class="content">
-            <span class="eyebrow">LOOKING FORWARD</span>
-            <h2>Dream <span class="highlight">Big.</span></h2>
-            <p>My journey has just begun. I believe that dedication, patience and continuous learning can help me achieve my dreams.</p>
-            <blockquote>"Every great journey begins with a single step."</blockquote>
+
+    <!-- About Section -->
+
+    <section class="section" id="about">
+
+        <div class="section-heading">
+
+            <span>01 / ABOUT ME</span>
+
+            <h2>WHO IS <strong>ALIF?</strong></h2>
+
+            <p>
+                A little introduction about myself.
+            </p>
+
         </div>
-        <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">THE FUTURE — 05</span>
+
+
+        <div class="about-grid">
+
+            <div class="about-text">
+
+                <div class="about-number">01</div>
+
+                <h3>My Introduction</h3>
+
+                <p>
+                    My name is Alif Al Abid.
+                    I am from Bangladesh and currently studying
+                    in Class Seven at Mugda Ideal School and College.
+
+                    I enjoy learning new things and exploring
+                    technology, sports and gaming.
+                </p>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="info-card">
+                    <span>FULL NAME</span>
+                    <h3>Alif Al Abid</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>DATE OF BIRTH</span>
+                    <h3>30 September 2011</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>AGE</span>
+                    <h3 id="age">--</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>COUNTRY</span>
+                    <h3>Bangladesh</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>EDUCATION</span>
+                    <h3>Class Seven</h3>
+                </div>
+
+                <div class="info-card">
+                    <span>SCHOOL</span>
+                    <h3>Mugda Ideal School and College</h3>
+                </div>
+
+            </div>
+
         </div>
+
     </section>
 
-    <section class="slide" id="contact">
-        <div class="content">
-            <span class="eyebrow">LET'S CONNECT</span>
-            <h2>Stay <span class="highlight">Connected.</span></h2>
-            <p>Thank you for visiting my personal portfolio. Feel free to connect with me.</p>
-            <a href="mailto:example@gmail.com" class="btn">Contact Me ↗</a>
+
+    <!-- Interests -->
+
+    <section class="section interests-section" id="interests">
+
+        <div class="section-heading">
+
+            <span>02 / MY INTERESTS</span>
+
+            <h2>THINGS I <strong>LOVE.</strong></h2>
+
+            <p>
+                A few things that make my world interesting.
+            </p>
+
         </div>
-        <div class="profile-area">
-            <div class="profile-frame"><img src="assets/profile.jpg" alt="Alif Al Abid"></div>
-            <span class="photo-caption">END OF THE STORY — 06</span>
+
+
+        <div class="interest-grid">
+
+            <div class="interest-card">
+
+                <div class="interest-icon">💙</div>
+
+                <span>01</span>
+
+                <h3>Blue</h3>
+
+                <p>My Favorite Color</p>
+
+            </div>
+
+
+            <div class="interest-card">
+
+                <div class="interest-icon">⚽</div>
+
+                <span>02</span>
+
+                <h3>Football</h3>
+
+                <p>My Favorite Sport</p>
+
+            </div>
+
+
+            <div class="interest-card">
+
+                <div class="interest-icon">🎮</div>
+
+                <span>03</span>
+
+                <h3>Free Fire</h3>
+
+                <p>My Favorite Game</p>
+
+            </div>
+
         </div>
+
+    </section>
+
+
+    <!-- Contact -->
+
+    <section class="section contact-section" id="contact">
+
+        <div class="section-heading">
+
+            <span>03 / CONNECT</span>
+
+            <h2>THANKS FOR <strong>VISITING.</strong></h2>
+
+            <p>
+                Welcome to my little corner of the internet.
+            </p>
+
+        </div>
+
+        <a href="#home" class="btn-primary">
+            Back To Top ↑
+        </a>
+
     </section>
 
 </main>
 
+
+<!-- Footer -->
+
 <footer>
-    <p>© 2026 Alif Al Abid. All Rights Reserved.</p>
-    <a href="#home">BACK TO TOP ↑</a>
+
+    <div class="footer-logo">
+        ALIF<span>.</span>
+    </div>
+
+    <p>
+        Designed with creativity by Alif Al Abid.
+    </p>
+
+    <p class="copyright">
+        © <span id="year"></span> All Rights Reserved.
+    </p>
+
 </footer>
 
-<script>
-const sections = document.querySelectorAll(".slide");
-const navLinks = document.querySelectorAll(".navbar nav a");
 
-const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            navLinks.forEach(link => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === "#" + entry.target.id) {
-                    link.classList.add("active");
-                }
-            });
-        }
-    });
-}, { threshold: 0.5 });
+<script src="js/script.js"></script>
 
-sections.forEach(section => navObserver.observe(section));
-
-const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-    });
-}, { threshold: 0.2 });
-
-document.querySelectorAll(".profile-area").forEach(p => imageObserver.observe(p));
-
-const footerText = document.querySelector("footer p");
-if (footerText) {
-    footerText.innerHTML = "© " + new Date().getFullYear() + " Alif Al Abid. All Rights Reserved.";
-}
-</script>
-
-</body>
-</html>
+</body></html>
