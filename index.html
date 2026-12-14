@@ -1,222 +1,267 @@
+
 <!DOCTYPE html><html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050816"><title>Alif Al Abid | Personal Portfolio</title>
-<meta name="description" content="Welcome to Alif Al Abid's personal portfolio.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050816">
+<meta name="description" content="Alif Al Abid - Personal Portfolio">
+
+<title>Alif Al Abid | Personal Portfolio</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- Main CSS -->
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./style.css?v=5">
 
-<!-- Main JavaScript -->
-<script src="./script.js?v=4" defer></script>
-
-</head><body><!-- BACKGROUND VIDEO -->
-<div class="video-background">
-    <video autoplay muted loop playsinline preload="auto">
-        <source src="./assets/background.mp4" type="video/mp4">
-    </video>
-    <div class="video-overlay"></div>
-</div>
-
-<!-- LOADING SCREEN -->
+</head><body><!-- PAGE LOADER -->
 <div class="loader" id="loader">
-    <div class="loader-spinner"></div>
-    <h2>ALIF<span>.</span></h2>
-    <p>INITIALIZING DIGITAL WORLD</p>
+    <div class="loader-content">
+        <div class="loader-circle"></div>
+        <h2>ALIF</h2>
+        <p>Loading Portfolio...</p>
+    </div>
 </div>
 
-<!-- NAVBAR -->
+
+<!-- FULL SCREEN BACKGROUND VIDEO -->
+<div class="background-container">
+
+    <video
+        id="bgVideo"
+        class="bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        poster="./assets/profile.jpg">
+
+        <source src="./assets/background.mp4" type="video/mp4">
+
+        Your browser does not support HTML5 video.
+    </video>
+
+    <div class="video-overlay"></div>
+
+</div>
+
+
+<!-- NAVIGATION -->
 <header class="navbar">
 
-    <a href="#home" class="logo">ALIF<span>.</span></a>
+    <div class="nav-container">
 
-    <nav class="navigation" id="navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#interests">Interests</a>
-        <a href="#contact">Contact</a>
-    </nav>
+        <a href="#home" class="logo">
+            ALIF<span>.</span>
+        </a>
 
-    <div class="online-status">
-        <span></span> AVAILABLE
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
     </div>
-
-    <button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Toggle menu"
-        aria-expanded="false">
-        ☰
-    </button>
 
 </header>
 
+
+<!-- MAIN CONTENT -->
 <main>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
         <div class="hero-content">
 
-            <div class="welcome-tag">
-                <span></span>
-                WELCOME TO MY DIGITAL WORLD
-            </div>
+            <!-- SMALL PROFILE AT TOP -->
+            <div class="profile-wrap">
 
-            <p class="intro-text">HELLO, I'M</p>
-
-            <h1>
-                ALIF
-                <span class="gradient-name">AL ABID.</span>
-            </h1>
-
-            <h2>
-                I'm a <span id="typing">Student</span><span class="cursor">|</span>
-            </h2>
-
-            <p class="hero-description">
-                Welcome to my personal portfolio.
-                I'm Alif Al Abid from Bangladesh.
-                I love exploring technology, creativity,
-                football and gaming.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#about" class="btn-primary">
-                    Explore My Profile ↗
-                </a>
-
-                <a href="#interests" class="btn-secondary">
-                    My Interests
-                </a>
-            </div>
-
-            <div class="hero-footer">
-                <span>MY DIGITAL WORLD</span>
-                <span class="footer-line"></span>
-                <span>BANGLADESH 🇧🇩</span>
-            </div>
-
-        </div>
-
-        <!-- PROFILE SCANNER -->
-        <div class="profile-area">
-
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-
-            <div class="profile-card">
-
-                <div class="scanner-header">
-                    <span>IDENTITY SCANNER</span>
-                    <span class="scanner-active">● ACTIVE</span>
-                </div>
-
-                <div class="profile-image-box">
+                <div class="profile-scanner">
 
                     <img
                         src="./assets/profile.jpg"
-                        alt="Alif Al Abid"
-                        class="profile-image"
-                        id="profileImage"
-                    >
+                        alt="Alif Al Abid Profile"
+                        class="profile-photo"
+                        id="profileImage">
 
-                    <div class="profile-fallback" id="profileFallback">
-                        AA
-                    </div>
+                    <span class="scan-line"></span>
 
-                    <div class="scan-beam"></div>
-
-                    <div class="scanner-grid"></div>
-
-                    <span class="corner top-left"></span>
-                    <span class="corner top-right"></span>
-                    <span class="corner bottom-left"></span>
-                    <span class="corner bottom-right"></span>
+                    <span class="scanner-corner top-left"></span>
+                    <span class="scanner-corner top-right"></span>
+                    <span class="scanner-corner bottom-left"></span>
+                    <span class="scanner-corner bottom-right"></span>
 
                 </div>
 
-                <div class="profile-details">
-                    <h3>ALIF AL ABID</h3>
-                    <p>STUDENT // BANGLADESH</p>
-                </div>
-
-                <div class="scanner-footer">
-                    <span>PROFILE VERIFIED</span>
-                    <span>100%</span>
+                <div class="profile-status">
+                    <span class="status-dot"></span>
+                    Available for Learning
                 </div>
 
             </div>
 
-            <div class="floating-card floating-one">
-                ✦ CREATIVE MIND
+
+            <!-- INTRODUCTION -->
+            <div class="hero-text">
+
+                <p class="welcome-text">
+                    WELCOME TO MY DIGITAL WORLD
+                </p>
+
+                <h1>
+                    Hi, I'm <span class="highlight">Alif Al Abid</span>
+                </h1>
+
+                <h2 class="typing-line">
+                    I'm a
+                    <span id="typing" class="typing-text">
+                        Student
+                    </span>
+                </h2>
+
+                <p class="hero-description">
+                    A curious learner from Bangladesh who loves technology,
+                    creativity, football and exploring new possibilities.
+                </p>
+
+
+                <!-- BUTTONS -->
+                <div class="hero-buttons">
+
+                    <a href="#about" class="btn btn-primary">
+                        Explore More
+                        <span>→</span>
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                </div>
+
             </div>
 
-            <div class="floating-card floating-two">
-                ⚡ DIGITAL EXPLORER
-            </div>
+
+            <!-- SCROLL INDICATOR -->
+            <a href="#about" class="scroll-indicator">
+                <span></span>
+                Scroll to Explore
+            </a>
 
         </div>
 
     </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
 
-        <div class="section-heading">
-            <span>01 / ABOUT ME</span>
-            <h2>WHO IS <strong>ALIF?</strong></h2>
-            <p>A little introduction about myself.</p>
-        </div>
+    <!-- ABOUT SECTION -->
+    <section class="about section" id="about">
 
-        <div class="about-layout">
+        <div class="section-container">
 
-            <div class="about-description">
-                <span class="about-number">01</span>
-                <h3>My Introduction</h3>
+            <div class="section-heading">
+
+                <span class="section-label">GET TO KNOW ME</span>
+
+                <h2>
+                    About <span class="highlight">Me</span>
+                </h2>
 
                 <p>
-                    My name is Alif Al Abid.
-                    I am from Bangladesh and currently
-                    studying in Class Seven.
-
-                    I enjoy learning new things,
-                    exploring technology, playing football
-                    and discovering the digital world.
+                    A little introduction about myself.
                 </p>
+
             </div>
 
-            <div class="information-grid">
 
-                <div class="info-card">
-                    <span>FULL NAME</span>
-                    <h3>Alif Al Abid</h3>
+            <div class="about-content">
+
+                <div class="about-card">
+
+                    <div class="card-icon">👋</div>
+
+                    <h3>Who Am I?</h3>
+
+                    <p>
+                        My name is Alif Al Abid. I am a student from
+                        Bangladesh. I enjoy learning new things,
+                        exploring technology and developing my creativity.
+                        I believe every day is an opportunity to learn
+                        something new.
+                    </p>
+
                 </div>
 
-                <div class="info-card">
-                    <span>AGE</span>
-                    <h3 id="age">15 Years</h3>
+
+                <div class="about-card">
+
+                    <div class="card-icon">🚀</div>
+
+                    <h3>My Goal</h3>
+
+                    <p>
+                        My goal is to improve my knowledge, develop
+                        useful skills and explore the world of technology.
+                        I want to keep learning and turn my ideas
+                        into reality.
+                    </p>
+
                 </div>
 
-                <div class="info-card">
-                    <span>COUNTRY</span>
-                    <h3>Bangladesh 🇧🇩</h3>
+            </div>
+
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <span class="info-icon">🌍</span>
+                    <div>
+                        <small>Country</small>
+                        <h4>Bangladesh</h4>
+                    </div>
                 </div>
 
-                <div class="info-card">
-                    <span>EDUCATION</span>
-                    <h3>Class Seven</h3>
+                <div class="info-item">
+                    <span class="info-icon">🎓</span>
+                    <div>
+                        <small>Occupation</small>
+                        <h4>Student</h4>
+                    </div>
                 </div>
 
-                <div class="info-card">
-                    <span>FAVOURITE COLOUR</span>
-                    <h3>Blue 💙</h3>
+                <div class="info-item">
+                    <span class="info-icon">🎨</span>
+                    <div>
+                        <small>Favourite Colour</small>
+                        <h4>Blue</h4>
+                    </div>
                 </div>
 
-                <div class="info-card">
-                    <span>FAVOURITE SPORT</span>
-                    <h3>Football ⚽</h3>
+                <div class="info-item">
+                    <span class="info-icon">⚽</span>
+                    <div>
+                        <small>Favourite Sport</small>
+                        <h4>Football</h4>
+                    </div>
                 </div>
 
             </div>
@@ -225,70 +270,202 @@
 
     </section>
 
-    <!-- INTERESTS -->
-    <section class="section interests-section" id="interests">
 
-        <div class="section-heading">
-            <span>02 / MY INTERESTS</span>
-            <h2>THINGS I <strong>LOVE.</strong></h2>
-            <p>Some of my favourite things.</p>
-        </div>
+    <!-- INTERESTS SECTION -->
+    <section class="interests section" id="interests">
 
-        <div class="interest-grid">
+        <div class="section-container">
 
-            <div class="interest-card">
-                <div class="interest-icon">💙</div>
-                <span>01</span>
-                <h3>Blue</h3>
-                <p>Favourite Colour</p>
+            <div class="section-heading">
+
+                <span class="section-label">WHAT I LOVE</span>
+
+                <h2>
+                    My <span class="highlight">Interests</span>
+                </h2>
+
+                <p>
+                    Things that make me happy and motivated.
+                </p>
+
             </div>
 
-            <div class="interest-card">
-                <div class="interest-icon">⚽</div>
-                <span>02</span>
-                <h3>Football</h3>
-                <p>Favourite Sport</p>
-            </div>
 
-            <div class="interest-card">
-                <div class="interest-icon">🎮</div>
-                <span>03</span>
-                <h3>Free Fire</h3>
-                <p>Favourite Game</p>
+            <div class="interest-grid">
+
+
+                <div class="interest-card">
+
+                    <div class="interest-icon">💻</div>
+
+                    <h3>Technology</h3>
+
+                    <p>
+                        Exploring technology and discovering
+                        new digital possibilities.
+                    </p>
+
+                </div>
+
+
+                <div class="interest-card">
+
+                    <div class="interest-icon">⚽</div>
+
+                    <h3>Football</h3>
+
+                    <p>
+                        Enjoying football, teamwork
+                        and the excitement of the game.
+                    </p>
+
+                </div>
+
+
+                <div class="interest-card">
+
+                    <div class="interest-icon">🎮</div>
+
+                    <h3>Gaming</h3>
+
+                    <p>
+                        Enjoying games and exploring
+                        different gaming experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="interest-card">
+
+                    <div class="interest-icon">🌟</div>
+
+                    <h3>Creativity</h3>
+
+                    <p>
+                        Exploring new ideas and
+                        expressing my creativity.
+                    </p>
+
+                </div>
+
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
 
-        <div class="section-heading">
-            <span>03 / THANK YOU</span>
-            <h2>THANKS FOR <strong>VISITING.</strong></h2>
-            <p>Thanks for exploring my digital world.</p>
+    <!-- CONTACT SECTION -->
+    <section class="contact section" id="contact">
+
+        <div class="section-container">
+
+            <div class="section-heading">
+
+                <span class="section-label">GET IN TOUCH</span>
+
+                <h2>
+                    Let's <span class="highlight">Connect</span>
+                </h2>
+
+                <p>
+                    Thanks for visiting my personal portfolio.
+                </p>
+
+            </div>
+
+
+            <div class="contact-card">
+
+                <div class="contact-icon">✉️</div>
+
+                <h3>Thank You!</h3>
+
+                <p>
+                    Thank you for taking the time to explore my
+                    portfolio. Keep learning, keep growing
+                    and stay curious.
+                </p>
+
+                <a href="#home" class="btn btn-primary">
+                    Back to Top ↑
+                </a>
+
+            </div>
+
         </div>
-
-        <a href="#home" class="btn-primary">
-            Back To Top ↑
-        </a>
 
     </section>
 
 </main>
 
+
 <!-- FOOTER -->
-<footer>
-    <a href="#home" class="footer-logo">ALIF<span>.</span></a>
+<footer class="footer">
 
-    <p>Designed with creativity.</p>
+    <div class="footer-content">
 
-    <p class="copyright">
-        © <span id="year"></span> Alif Al Abid.
-        All Rights Reserved.
-    </p>
+        <a href="#home" class="footer-logo">
+            ALIF<span>.</span>
+        </a>
+
+        <p>
+            Designed with creativity and passion.
+        </p>
+
+        <p class="copyright">
+            © <span id="year"></span> Alif Al Abid.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
 </footer>
+
+
+<!-- BACK TO TOP BUTTON -->
+<a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+</a>
+
+
+<!-- MAIN JAVASCRIPT -->
+<script src="./script.js?v=5"></script>
+
+
+<!-- VIDEO AUTOPLAY FALLBACK -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const video = document.getElementById("bgVideo");
+
+        if (video) {
+
+            video.muted = true;
+
+            const playVideo = () => {
+                video.play().catch(() => {
+                    console.log("Video autoplay was blocked by the browser.");
+                });
+            };
+
+            playVideo();
+
+            document.addEventListener("touchstart", playVideo, {
+                once: true,
+                passive: true
+            });
+
+            document.addEventListener("click", playVideo, {
+                once: true
+            });
+
+        }
+
+    });
+</script>
 
 </body>
 </html>
