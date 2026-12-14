@@ -1486,3 +1486,313 @@ text-shadow: 0 0 12px #48caff;
 /* =========================================
 END OF STYLESHEET
 ========================================= */
+
+/* =====================================
+RAINBOW PREMIUM GLASS BACKGROUND
+===================================== */
+
+body {
+background: #080817;
+min-height: 100vh;
+position: relative;
+isolation: isolate;
+}
+
+/* ANIMATED RAINBOW BACKGROUND */
+
+body::before {
+content: "";
+position: fixed;
+inset: -50%;
+
+z-index: -2;
+pointer-events: none;
+
+background:
+    radial-gradient(
+        circle at 20% 25%,
+        rgba(255, 0, 153, 0.30),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at 80% 20%,
+        rgba(0, 170, 255, 0.32),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at 50% 55%,
+        rgba(145, 60, 255, 0.32),
+        transparent 40%
+    ),
+    radial-gradient(
+        circle at 15% 85%,
+        rgba(0, 255, 200, 0.22),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at 85% 85%,
+        rgba(255, 130, 0, 0.20),
+        transparent 35%
+    );
+
+filter: blur(45px);
+
+animation: rainbowAurora 16s ease-in-out infinite alternate;
+
+}
+
+body::after {
+content: "";
+position: fixed;
+inset: 0;
+
+z-index: -1;
+pointer-events: none;
+
+background:
+    linear-gradient(
+        135deg,
+        rgba(8, 8, 25, 0.50),
+        rgba(15, 10, 35, 0.28),
+        rgba(5, 15, 35, 0.55)
+    );
+
+}
+
+@keyframes rainbowAurora {
+
+0% {
+    transform: translate(-3%, -2%) rotate(0deg) scale(1);
+}
+
+50% {
+    transform: translate(3%, 2%) rotate(8deg) scale(1.08);
+}
+
+100% {
+    transform: translate(-2%, 4%) rotate(-8deg) scale(1.03);
+}
+
+}
+
+/* =====================================
+PREMIUM GLASS NAVBAR
+===================================== */
+
+.navbar {
+background: rgba(255, 255, 255, 0.055);
+
+border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+
+backdrop-filter: blur(25px) saturate(160%);
+-webkit-backdrop-filter: blur(25px) saturate(160%);
+
+}
+
+/* =====================================
+RAINBOW PROFILE GLOW
+===================================== */
+
+.profile-scanner {
+border: 2px solid transparent;
+
+background:
+    linear-gradient(#111126, #111126) padding-box,
+    linear-gradient(
+        135deg,
+        #ff4ecd,
+        #7b61ff,
+        #35d9ff,
+        #49ffbd,
+        #ffb347
+    ) border-box;
+
+box-shadow:
+    0 0 20px rgba(123, 97, 255, 0.35),
+    0 0 35px rgba(53, 217, 255, 0.18);
+
+animation: profileRainbowGlow 5s linear infinite;
+
+}
+
+@keyframes profileRainbowGlow {
+
+0%, 100% {
+    box-shadow: 0 0 18px rgba(255, 78, 205, 0.35);
+}
+
+50% {
+    box-shadow:
+        0 0 28px rgba(53, 217, 255, 0.55),
+        0 0 45px rgba(123, 97, 255, 0.30);
+}
+
+}
+
+/* =====================================
+PREMIUM GLASS CARDS
+===================================== */
+
+.about-card,
+.interest-card,
+.info-item,
+.contact-card {
+
+background: rgba(255, 255, 255, 0.065);
+
+border: 1px solid rgba(255, 255, 255, 0.15);
+
+backdrop-filter: blur(22px) saturate(150%);
+-webkit-backdrop-filter: blur(22px) saturate(150%);
+
+box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+border-radius: 18px;
+
+transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+}
+
+.about-card:hover,
+.interest-card:hover,
+.info-item:hover,
+.contact-card:hover {
+
+border-color: rgba(140, 180, 255, 0.55);
+
+box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(123, 97, 255, 0.13);
+
+transform: translateY(-6px);
+
+}
+
+/* =====================================
+GLASS SECTION BACKGROUND
+===================================== */
+
+.section {
+background: transparent;
+
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+}
+
+.interests {
+background: rgba(255, 255, 255, 0.018);
+}
+
+/* =====================================
+RAINBOW TEXT
+===================================== */
+
+.highlight {
+background: linear-gradient(
+90deg,
+#ff65c5,
+#a78bfa,
+#55d8ff,
+#64f5c1,
+#ffd166
+);
+
+background-size: 250% auto;
+
+-webkit-background-clip: text;
+background-clip: text;
+
+-webkit-text-fill-color: transparent;
+
+animation: rainbowText 6s linear infinite;
+
+}
+
+@keyframes rainbowText {
+
+to {
+    background-position: 250% center;
+}
+
+}
+
+/* =====================================
+GLASS SOCIAL ICON
+===================================== */
+
+.social-links a {
+
+background: rgba(255, 255, 255, 0.08);
+
+border: 1px solid rgba(255, 255, 255, 0.20);
+
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
+}
+
+.social-links a:hover {
+
+background: linear-gradient(
+    135deg,
+    #ff4ecd,
+    #805cff,
+    #35d9ff
+);
+
+color: white;
+
+box-shadow: 0 0 25px rgba(170, 100, 255, 0.45);
+
+}
+
+/* =====================================
+GLASS FOOTER
+===================================== */
+
+.footer {
+background: rgba(255, 255, 255, 0.045);
+
+border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+backdrop-filter: blur(25px);
+-webkit-backdrop-filter: blur(25px);
+
+}
+
+/* =====================================
+RESPONSIVE GLASS EFFECT
+===================================== */
+
+@media (max-width: 768px) {
+
+.nav-links {
+    background: rgba(12, 10, 35, 0.94);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.about-card,
+.interest-card,
+.contact-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+body::before,
+.highlight,
+.profile-scanner {
+    animation: none !important;
+}
+
+}
