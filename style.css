@@ -1395,6 +1395,94 @@ to {
 
 }
 
+/* SOCIAL ICON BELOW PROFILE */
+
+.social-links {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 15px;
+margin-top: 14px;
+}
+
+.social-links a {
+width: 42px;
+height: 42px;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+color: #48caff;
+background: rgba(72, 202, 255, 0.10);
+
+border: 1px solid rgba(72, 202, 255, 0.35);
+border-radius: 50%;
+
+transition: 0.3s ease;
+
+}
+
+.social-links svg {
+width: 21px;
+height: 21px;
+}
+
+.social-links a:hover {
+color: #050816;
+background: #48caff;
+box-shadow: 0 0 20px rgba(72, 202, 255, 0.55);
+transform: translateY(-4px);
+}
+
+/* GMAIL AT THE BOTTOM */
+
+.footer-email {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 9px;
+
+margin-top: 20px;
+padding-top: 15px;
+
+border-top: 1px solid rgba(72, 202, 255, 0.15);
+
+font-size: 13px;
+
+}
+
+.email-icon {
+color: #48caff;
+font-size: 19px;
+}
+
+.footer-email a {
+color: #48caff;
+transition: 0.3s ease;
+overflow-wrap: anywhere;
+}
+
+.footer-email a:hover {
+color: #ffffff;
+text-shadow: 0 0 12px #48caff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+}
+
+.footer-email {
+    font-size: 11px;
+}
+
+}
+
 /* =========================================
 END OF STYLESHEET
 ========================================= */
