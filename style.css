@@ -1796,3 +1796,158 @@ body::before,
 }
 
 }
+
+/* =================================
+   SCHOOL LANDSCAPE GLASS SECTION
+================================= */
+
+.school-section {
+    width: 100%;
+    margin: 65px auto 20px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 22px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    transition: 0.4s ease;
+}
+
+.school-section:hover {
+    transform: translateY(-5px);
+    border-color: rgba(130, 120, 255, 0.6);
+}
+
+.school-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.school-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.school-section:hover .school-image {
+    transform: scale(1.06);
+}
+
+.school-image-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.75)
+    );
+}
+
+.school-image-overlay span {
+    color: white;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.school-details {
+    padding: 15px;
+}
+
+.school-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #a99aff;
+    font-weight: 600;
+}
+
+.school-details h3 {
+    margin: 15px 0;
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.4;
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #a99aff,
+        #7deaff
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.school-details p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.school-website-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    background: linear-gradient(
+        100deg,
+        #755cff,
+        #c04dff,
+        #397dff
+    );
+    box-shadow: 0 5px 25px rgba(130, 80, 255, 0.25);
+    transition: 0.3s ease;
+}
+
+.school-website-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(130, 80, 255, 0.45);
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .school-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+        margin-top: 45px;
+    }
+
+    .school-image-wrap {
+        height: 210px;
+    }
+
+    .school-details {
+        padding: 10px 5px 15px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .school-image-wrap {
+        height: 180px;
+    }
+
+    .school-details h3 {
+        font-size: 21px;
+    }
+
+}
