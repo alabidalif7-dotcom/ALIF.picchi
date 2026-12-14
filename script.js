@@ -1,61 +1,148 @@
-// ==========================
-// ACTIVE NAVIGATION
-// ==========================
+// =============================
+// PAGE LOADER
+// =============================
 
-const sections = document.querySelectorAll(".slide");
-const navLinks = document.querySelectorAll(".navbar nav a");
+window.addEventListener("load", () => {
 
-const navObserver = new IntersectionObserver((entries) => {
+const loader = document.getElementById("loader");
 
-    entries.forEach(entry => {
+setTimeout(() => {
+    loader.classList.add("hide");
+}, 700);
 
-        if (entry.isIntersecting) {
-
-            navLinks.forEach(link => {
-                link.classList.remove("active");
-
-                if (link.getAttribute("href") === "#" + entry.target.id) {
-                    link.classList.add("active");
-                }
-            });
-
-        }
-
-    });
-
-}, { threshold: 0.5 });
-
-sections.forEach(section => navObserver.observe(section));
-
-
-// ==========================
-// SMOOTH IMAGE REVEAL
-// ==========================
-
-const imageObserver = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-
-    });
-
-}, { threshold: 0.2 });
-
-document.querySelectorAll(".profile-area").forEach(profile => {
-    imageObserver.observe(profile);
 });
 
+// =============================
+// DYNAMIC YEAR
+// =============================
 
-// ==========================
-// CURRENT YEAR
-// ==========================
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
-const footerText = document.querySelector("footer p");
+// =============================
+// AGE CALCULATOR
+// =============================
 
-if (footerText) {
-    footerText.innerHTML =
-        "© " + new Date().getFullYear() + " Alif Al Abid. All Rights Reserved.";
+function calculateAge() {
+
+const birthDate = new Date(2011, 8, 30);
+const today = new Date();
+
+let age =
+    today.getFullYear() - birthDate.getFullYear();
+
+const birthdayNotReached =
+    today.getMonth() < birthDate.getMonth() ||
+    (
+        today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate()
+    );
+
+if (birthdayNotReached) {
+    age--;
 }
+
+document.getElementById("age").textContent =
+    age + " Years Old";
+
+}
+
+calculateAge();
+
+// =============================
+// TYPING ANIMATION
+// =============================
+
+const typingElement = document.getElementById("typing");
+
+const words = [
+"Creative Thinker",
+"Technology Lover",
+"Football Fan",
+"Gaming Enthusiast"
+];
+
+let wordIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+function typingAnimation() {
+
+const currentWord = words[wordIndex];
+
+if (!deleting) {
+
+    typingElement.textContent =
+        currentWord.substring(0, characterIndex + 1);
+
+    characterIndex++;
+
+    if (characterIndex === currentWord.length) {
+
+        deleting = true;
+
+        setTimeout(typingAnimation, 1200);
+
+        return;
+    }
+
+} else {
+
+    typingElement.textContent =
+        currentWord.substring(0, characterIndex - 1);
+
+    characterIndex--;
+
+    if (characterIndex === 0) {
+
+        deleting = false;
+
+        wordIndex =
+            (wordIndex + 1) % words.length;
+
+    }
+
+}
+
+setTimeout(
+    typingAnimation,
+    deleting ? 45 : 100
+);
+
+}
+
+typingAnimation();
+
+// =============================
+// MOBILE NAVIGATION
+// =============================
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navigation =
+document.getElementById("navigation");
+
+menuToggle.addEventListener("click", () => {
+
+const isOpen = navigation.classList.toggle("active");
+
+menuToggle.setAttribute("aria-expanded", isOpen);
+
+menuToggle.textContent = isOpen ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".navigation a").forEach(link => {
+
+link.addEventListener("click", () => {
+
+    navigation.classList.remove("active");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.textContent = "☰";
+
+});
+
+});
