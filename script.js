@@ -5,7 +5,7 @@
 const sections = document.querySelectorAll(".slide");
 const navLinks = document.querySelectorAll(".navbar nav a");
 
-const observer = new IntersectionObserver((entries) => {
+const navObserver = new IntersectionObserver((entries) => {
 
     entries.forEach(entry => {
 
@@ -14,7 +14,7 @@ const observer = new IntersectionObserver((entries) => {
             navLinks.forEach(link => {
                 link.classList.remove("active");
 
-                if (link.getAttribute("href") === `#${entry.target.id}`) {
+                if (link.getAttribute("href") === "#" + entry.target.id) {
                     link.classList.add("active");
                 }
             });
@@ -23,13 +23,9 @@ const observer = new IntersectionObserver((entries) => {
 
     });
 
-}, {
-    threshold: 0.5
-});
+}, { threshold: 0.5 });
 
-sections.forEach(section => {
-    observer.observe(section);
-});
+sections.forEach(section => navObserver.observe(section));
 
 
 // ==========================
@@ -46,9 +42,7 @@ const imageObserver = new IntersectionObserver((entries) => {
 
     });
 
-}, {
-    threshold: 0.2
-});
+}, { threshold: 0.2 });
 
 document.querySelectorAll(".profile-area").forEach(profile => {
     imageObserver.observe(profile);
@@ -63,5 +57,5 @@ const footerText = document.querySelector("footer p");
 
 if (footerText) {
     footerText.innerHTML =
-        `© ${new Date().getFullYear()} Your Name. All Rights Reserved.`;
+        "© " + new Date().getFullYear() + " Alif Al Abid. All Rights Reserved.";
 }
