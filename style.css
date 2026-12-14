@@ -1,7 +1,7 @@
-/* =================================
+/* =====================================
 
-1. GLOBAL SETTINGS
-   ================================= */
+1. GLOBAL
+   ===================================== */
 
 * {
   margin: 0;
@@ -11,7 +11,7 @@
 
 :root {
 --blue: #00d9ff;
---blue-light: #70edff;
+--blue2: #647bff;
 --dark: #050816;
 --white: #ffffff;
 --gray: #a3aec2;
@@ -23,6 +23,7 @@ scroll-padding-top: 90px;
 }
 
 body {
+min-height: 100vh;
 background: var(--dark);
 color: var(--white);
 font-family: Arial, Helvetica, sans-serif;
@@ -30,8 +31,8 @@ overflow-x: hidden;
 }
 
 a {
-text-decoration: none;
 color: inherit;
+text-decoration: none;
 }
 
 button {
@@ -43,16 +44,17 @@ background: var(--blue);
 color: var(--dark);
 }
 
-/* =================================
+/* =====================================
 02. VIDEO BACKGROUND
-================================= */
+===================================== */
 
 .video-background {
 position: fixed;
 inset: 0;
-z-index: -2;
+z-index: 0;
 overflow: hidden;
-background: #050816;
+background: var(--dark);
+pointer-events: none;
 }
 
 .video-background video {
@@ -68,16 +70,25 @@ inset: 0;
 background:
     linear-gradient(
         90deg,
-        rgba(5,8,22,0.96),
-        rgba(5,8,22,0.76),
-        rgba(5,8,22,0.92)
+        rgba(5,8,22,.94),
+        rgba(5,8,22,.70),
+        rgba(5,8,22,.91)
     );
 
 }
 
-/* =================================
-03. LOADING SCREEN
-================================= */
+/* Keep all website content above video */
+
+.navbar,
+main,
+footer {
+position: relative;
+z-index: 1;
+}
+
+/* =====================================
+03. LOADER
+===================================== */
 
 .loader {
 position: fixed;
@@ -91,7 +102,7 @@ flex-direction: column;
 align-items: center;
 justify-content: center;
 
-transition: opacity 0.5s, visibility 0.5s;
+transition: opacity .5s, visibility .5s;
 
 }
 
@@ -103,8 +114,8 @@ pointer-events: none;
 
 .loader h2 {
 margin-top: 25px;
-font-size: 30px;
 letter-spacing: 5px;
+font-size: 30px;
 }
 
 .loader h2 span {
@@ -118,22 +129,21 @@ letter-spacing: 3px;
 margin-top: 12px;
 }
 
-.loader-ring {
+.loader-spinner {
 width: 55px;
 height: 55px;
 
 border: 3px solid #ffffff20;
 border-top-color: var(--blue);
-
 border-radius: 50%;
 
 animation: rotate 1s linear infinite;
 
 }
 
-/* =================================
-04. NAVIGATION BAR
-================================= */
+/* =====================================
+04. NAVBAR
+===================================== */
 
 .navbar {
 min-height: 82px;
@@ -145,19 +155,19 @@ justify-content: space-between;
 
 position: sticky;
 top: 0;
-z-index: 100;
 
-background: rgba(5,8,22,0.88);
+background: rgba(5,8,22,.88);
 backdrop-filter: blur(18px);
 
-border-bottom: 1px solid #ffffff12;
+border-bottom: 1px solid #ffffff15;
 
 }
 
-.logo {
+.logo,
+.footer-logo {
 font-size: 27px;
 font-weight: 900;
-letter-spacing: 2px;
+letter-spacing: 3px;
 }
 
 .logo span,
@@ -167,14 +177,13 @@ color: var(--blue);
 
 .navigation {
 display: flex;
-align-items: center;
 gap: 35px;
 }
 
 .navigation a {
-font-size: 13px;
 color: #c2cce0;
-transition: color 0.3s;
+font-size: 13px;
+transition: .3s;
 }
 
 .navigation a:hover {
@@ -182,55 +191,46 @@ color: var(--blue);
 }
 
 .online-status {
+color: var(--blue);
 font-size: 10px;
 letter-spacing: 2px;
-color: var(--blue);
 }
 
 .online-status span {
 display: inline-block;
-
 width: 7px;
 height: 7px;
-
-border-radius: 50%;
 background: #00ff9d;
-
+border-radius: 50%;
 box-shadow: 0 0 12px #00ff9d;
-
 }
 
 .menu-toggle {
 display: none;
-
+border: 0;
 background: transparent;
 color: white;
-border: none;
-
 font-size: 25px;
 cursor: pointer;
-
 }
 
-/* =================================
-05. HERO SECTION
-================================= */
+/* =====================================
+05. HERO
+===================================== */
 
 .hero {
 min-height: 88vh;
-
 padding: 80px 10%;
 
 display: flex;
 align-items: center;
 justify-content: space-between;
-
-gap: 55px;
+gap: 50px;
 
 }
 
 .hero-content {
-max-width: 610px;
+max-width: 620px;
 animation: slideUp 1s ease both;
 }
 
@@ -240,28 +240,30 @@ align-items: center;
 gap: 12px;
 
 color: var(--blue);
-
 font-size: 10px;
 letter-spacing: 3px;
-
-margin-bottom: 30px;
+margin-bottom: 35px;
 
 }
 
 .welcome-tag span {
 width: 8px;
 height: 8px;
-
 background: #00ff9d;
 border-radius: 50%;
-
 box-shadow: 0 0 12px #00ff9d;
+}
 
+.intro-text {
+color: var(--gray);
+letter-spacing: 5px;
+font-size: 13px;
+margin-bottom: 12px;
 }
 
 .hero h1 {
-font-size: clamp(42px, 6vw, 80px);
-line-height: 1.15;
+font-size: clamp(45px, 6vw, 82px);
+line-height: 1.12;
 letter-spacing: -2px;
 }
 
@@ -272,37 +274,37 @@ background: linear-gradient(
     90deg,
     #ffffff,
     #00d9ff,
-    #637bff
+    #647bff,
+    #ffffff
 );
 
-background-size: 200%;
+background-size: 250%;
 
 -webkit-background-clip: text;
 background-clip: text;
-
 color: transparent;
 
-animation: gradientMove 5s linear infinite;
+animation: gradientMove 6s linear infinite;
 
 }
 
 .hero h2 {
-margin-top: 20px;
+margin-top: 22px;
 font-size: 22px;
 color: #d0d9e9;
-}
-
-.slash {
-color: var(--blue);
 }
 
 #typing {
 color: var(--blue);
 }
 
+.cursor {
+color: var(--blue);
+animation: blink .8s infinite;
+}
+
 .hero-description {
 max-width: 470px;
-
 margin-top: 25px;
 
 color: var(--gray);
@@ -311,17 +313,15 @@ line-height: 1.9;
 
 }
 
-/* =================================
-06. HERO BUTTONS
-================================= */
+/* =====================================
+06. BUTTONS
+===================================== */
 
 .hero-buttons {
 display: flex;
 flex-wrap: wrap;
 gap: 15px;
-
 margin-top: 35px;
-
 }
 
 .btn-primary,
@@ -329,35 +329,29 @@ margin-top: 35px;
 display: inline-flex;
 align-items: center;
 justify-content: center;
-gap: 12px;
 
 padding: 15px 23px;
-
 border-radius: 6px;
 
 font-size: 12px;
 font-weight: bold;
 
-transition: 0.3s;
+transition: .3s;
 
 }
 
 .btn-primary {
-background: var(--blue);
 color: #050816;
+background: var(--blue);
 }
 
 .btn-primary:hover {
 transform: translateY(-5px);
-
-box-shadow:
-    0 0 15px #00d9ff66,
-    0 0 35px #00d9ff22;
-
+box-shadow: 0 0 25px #00d9ff66;
 }
 
 .btn-secondary {
-border: 1px solid #ffffff45;
+border: 1px solid #ffffff55;
 color: white;
 }
 
@@ -365,8 +359,6 @@ color: white;
 border-color: var(--blue);
 color: var(--blue);
 }
-
-/* HERO FOOTER */
 
 .hero-footer {
 display: flex;
@@ -387,14 +379,13 @@ height: 1px;
 background: var(--blue);
 }
 
-/* =================================
-07. PROFILE SCANNER
-================================= */
+/* =====================================
+07. PROFILE AREA
+===================================== */
 
 .profile-area {
 width: 380px;
 height: 440px;
-
 flex-shrink: 0;
 
 position: relative;
@@ -412,19 +403,17 @@ padding: 15px;
 position: relative;
 z-index: 2;
 
-background: rgba(7,19,43,0.85);
-
-border: 1px solid #00d9ff55;
+background: rgba(7,19,43,.90);
+border: 1px solid #00d9ff65;
 
 backdrop-filter: blur(15px);
 
-box-shadow: 0 0 50px #00d9ff18;
+box-shadow: 0 0 50px #00d9ff20;
 
 }
 
 .scanner-header {
 display: flex;
-align-items: center;
 justify-content: space-between;
 
 margin-bottom: 15px;
@@ -435,7 +424,7 @@ letter-spacing: 2px;
 
 }
 
-.active-status {
+.scanner-active {
 color: #00ff9d;
 }
 
@@ -445,25 +434,23 @@ height: 280px;
 position: relative;
 overflow: hidden;
 
-background:
-    radial-gradient(
-        circle,
-        #0a3150,
-        #050816
-    );
+background: radial-gradient(
+    circle,
+    #0a3150,
+    #050816
+);
 
 }
 
 .profile-image {
-display: block;
+position: relative;
+z-index: 1;
 
+display: block;
 width: 100%;
 height: 100%;
 
 object-fit: cover;
-
-position: relative;
-z-index: 1;
 
 }
 
@@ -476,32 +463,27 @@ height: 100%;
 align-items: center;
 justify-content: center;
 
-font-size: 60px;
+font-size: 65px;
 font-weight: 900;
 letter-spacing: 8px;
 
 color: var(--blue);
 
-background: linear-gradient(
-    135deg,
-    #07172c,
-    #102d55
-);
-
 }
 
-/* Scanning Line */
+/* =====================================
+08. PROFILE SCANNING ANIMATION
+===================================== */
 
-.scan-line {
+.scan-beam {
 position: absolute;
-
+top: -4px;
 left: 0;
-top: 0;
 
 width: 100%;
 height: 3px;
 
-z-index: 3;
+z-index: 4;
 
 background: var(--blue);
 
@@ -509,73 +491,68 @@ box-shadow:
     0 0 10px var(--blue),
     0 0 25px var(--blue);
 
-animation: scan 3s linear infinite;
+animation: scan 3s ease-in-out infinite alternate;
 
 }
 
-.profile-image-box::after {
-content: "";
-
+.scanner-grid {
 position: absolute;
 inset: 0;
-
 z-index: 2;
 pointer-events: none;
 
-background: linear-gradient(
-    transparent 40%,
-    #00d9ff25 50%,
-    transparent 60%
-);
-
-animation: scan 3s linear infinite;
+background:
+    repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 4px,
+        #00d9ff12 5px
+    );
 
 }
 
-/* Scanner Corners */
-
 .corner {
 position: absolute;
+z-index: 5;
 
 width: 20px;
 height: 20px;
 
-z-index: 4;
-
-border-color: var(--blue);
-border-style: solid;
+border: 2px solid var(--blue);
 
 }
 
 .top-left {
 top: 0;
 left: 0;
-border-width: 2px 0 0 2px;
+border-right: 0;
+border-bottom: 0;
 }
 
 .top-right {
 top: 0;
 right: 0;
-border-width: 2px 2px 0 0;
+border-left: 0;
+border-bottom: 0;
 }
 
 .bottom-left {
 bottom: 0;
 left: 0;
-border-width: 0 0 2px 2px;
+border-right: 0;
+border-top: 0;
 }
 
 .bottom-right {
 bottom: 0;
 right: 0;
-border-width: 0 2px 2px 0;
+border-left: 0;
+border-top: 0;
 }
 
-/* Profile Details */
-
 .profile-details {
+padding: 18px 0;
 text-align: center;
-padding: 18px 0 5px;
 }
 
 .profile-details h3 {
@@ -587,45 +564,45 @@ letter-spacing: 2px;
 color: var(--blue);
 font-size: 9px;
 letter-spacing: 2px;
-
 margin-top: 8px;
+}
+
+.scanner-footer {
+display: flex;
+justify-content: space-between;
+
+padding-top: 12px;
+border-top: 1px solid #ffffff20;
+
+color: #00ff9d;
+font-size: 9px;
+letter-spacing: 1px;
 
 }
 
-/* Rotating Rings */
+/* =====================================
+09. ORBIT & FLOATING CARDS
+===================================== */
 
-.outer-ring,
-.middle-ring {
+.orbit {
 position: absolute;
-
 border-radius: 50%;
 pointer-events: none;
-
 }
 
-.outer-ring {
+.orbit-one {
 width: 410px;
 height: 410px;
-
-border: 1px solid #ffffff18;
-border-style: dashed;
-
-animation: rotateReverse 30s linear infinite;
-
+border: 1px dashed #ffffff35;
+animation: rotate 30s linear infinite;
 }
 
-.middle-ring {
+.orbit-two {
 width: 350px;
 height: 350px;
-
-border: 1px solid #00d9ff40;
-border-style: dashed;
-
-animation: rotate 20s linear infinite;
-
+border: 1px dashed #00d9ff65;
+animation: rotateReverse 22s linear infinite;
 }
-
-/* Floating Cards */
 
 .floating-card {
 position: absolute;
@@ -634,11 +611,9 @@ z-index: 5;
 padding: 12px 16px;
 
 background: #07172d;
-
-border: 1px solid #00d9ff55;
+border: 1px solid #00d9ff65;
 
 color: var(--blue);
-
 font-size: 10px;
 letter-spacing: 1px;
 
@@ -654,21 +629,19 @@ right: -20px;
 .floating-two {
 bottom: 45px;
 left: -20px;
-
 animation-delay: 1s;
-
 }
 
-/* =================================
-08. GENERAL SECTIONS
-================================= */
+/* =====================================
+10. SECTIONS
+===================================== */
 
 .section {
 padding: 110px 10%;
 
-background: rgba(5,8,22,0.88);
+background: rgba(5,8,22,.87);
 
-border-top: 1px solid #ffffff12;
+border-top: 1px solid #ffffff15;
 
 }
 
@@ -684,8 +657,8 @@ letter-spacing: 4px;
 }
 
 .section-heading h2 {
-font-size: clamp(30px, 5vw, 50px);
 margin-top: 20px;
+font-size: clamp(30px, 5vw, 50px);
 }
 
 .section-heading h2 strong {
@@ -698,27 +671,20 @@ font-size: 13px;
 margin-top: 15px;
 }
 
-/* =================================
-09. ABOUT SECTION
-================================= */
+/* =====================================
+11. ABOUT
+===================================== */
 
 .about-layout {
 display: grid;
-
-grid-template-columns: 0.8fr 1.5fr;
-
+grid-template-columns: .8fr 1.5fr;
 gap: 40px;
-align-items: start;
-
 }
 
 .about-description {
 padding: 30px;
-
-background: #00d9ff08;
-
-border: 1px solid #00d9ff30;
-
+background: #00d9ff09;
+border: 1px solid #00d9ff35;
 }
 
 .about-number {
@@ -746,12 +712,9 @@ gap: 15px;
 
 .info-card {
 padding: 25px;
-
-background: #ffffff08;
-border: 1px solid #ffffff15;
-
-transition: 0.3s;
-
+background: #ffffff09;
+border: 1px solid #ffffff18;
+transition: .3s;
 }
 
 .info-card:hover {
@@ -766,17 +729,17 @@ letter-spacing: 2px;
 }
 
 .info-card h3 {
-font-size: 15px;
 margin-top: 12px;
+font-size: 15px;
 overflow-wrap: anywhere;
 }
 
-/* =================================
-10. INTERESTS SECTION
-================================= */
+/* =====================================
+12. INTERESTS
+===================================== */
 
 .interests-section {
-background: rgba(4,12,29,0.94);
+background: rgba(4,12,29,.94);
 }
 
 .interest-grid {
@@ -787,28 +750,23 @@ gap: 25px;
 
 .interest-card {
 padding: 40px 25px;
-
 position: relative;
-overflow: hidden;
 
 background: linear-gradient(
     145deg,
-    #00d9ff12,
+    #00d9ff15,
     #ffffff05
 );
 
-border: 1px solid #00d9ff25;
-
-transition: 0.3s;
+border: 1px solid #00d9ff35;
+transition: .3s;
 
 }
 
 .interest-card:hover {
 transform: translateY(-10px);
 border-color: var(--blue);
-
-box-shadow: 0 15px 40px #00d9ff15;
-
+box-shadow: 0 15px 40px #00d9ff18;
 }
 
 .interest-icon {
@@ -818,13 +776,9 @@ margin-bottom: 25px;
 
 .interest-card > span {
 position: absolute;
-
 top: 20px;
 right: 20px;
-
-color: #ffffff35;
-font-size: 12px;
-
+color: #ffffff45;
 }
 
 .interest-card h3 {
@@ -837,9 +791,9 @@ font-size: 12px;
 margin-top: 10px;
 }
 
-/* =================================
-11. CONTACT SECTION
-================================= */
+/* =====================================
+13. CONTACT
+===================================== */
 
 .contact-section {
 text-align: center;
@@ -849,25 +803,21 @@ text-align: center;
 margin-top: 10px;
 }
 
-/* =================================
-12. FOOTER
-================================= */
+/* =====================================
+14. FOOTER
+===================================== */
 
 footer {
 padding: 45px 20px;
-
 text-align: center;
 
 background: #030610;
-
-border-top: 1px solid #ffffff12;
+border-top: 1px solid #ffffff15;
 
 }
 
 .footer-logo {
 font-size: 30px;
-font-weight: bold;
-letter-spacing: 3px;
 }
 
 footer p {
@@ -881,20 +831,9 @@ color: #64738c;
 font-size: 10px;
 }
 
-/* =================================
-13. ANIMATIONS
-================================= */
-
-@keyframes scan {
-from {
-top: 0;
-}
-
-to {
-    top: 100%;
-}
-
-}
+/* =====================================
+15. KEYFRAME ANIMATIONS
+===================================== */
 
 @keyframes rotate {
 to {
@@ -908,15 +847,22 @@ transform: rotate(-360deg);
 }
 }
 
+@keyframes scan {
+from {
+top: 0;
+}
+to {
+top: calc(100% - 3px);
+}
+}
+
 @keyframes float {
 0%, 100% {
 transform: translateY(0);
 }
-
 50% {
-    transform: translateY(-12px);
+transform: translateY(-12px);
 }
-
 }
 
 @keyframes slideUp {
@@ -924,23 +870,27 @@ from {
 opacity: 0;
 transform: translateY(30px);
 }
-
 to {
-    opacity: 1;
-    transform: translateY(0);
+opacity: 1;
+transform: translateY(0);
 }
-
 }
 
 @keyframes gradientMove {
 to {
-background-position: 200% center;
+background-position: 250% center;
 }
 }
 
-/* =================================
-14. TABLET RESPONSIVE
-================================= */
+@keyframes blink {
+50% {
+opacity: 0;
+}
+}
+
+/* =====================================
+16. TABLET
+===================================== */
 
 @media (max-width: 1000px) {
 
@@ -952,11 +902,11 @@ background-position: 200% center;
 .hero {
     padding-left: 6%;
     padding-right: 6%;
-    gap: 25px;
+    gap: 20px;
 }
 
 .profile-area {
-    transform: scale(0.85);
+    transform: scale(.85);
 }
 
 .navigation {
@@ -965,9 +915,9 @@ background-position: 200% center;
 
 }
 
-/* =================================
-15. MOBILE RESPONSIVE
-================================= */
+/* =====================================
+17. MOBILE
+===================================== */
 
 @media (max-width: 750px) {
 
@@ -978,7 +928,6 @@ background-position: 200% center;
 
 .menu-toggle {
     display: block;
-    order: 3;
 }
 
 .online-status {
@@ -986,38 +935,33 @@ background-position: 200% center;
 }
 
 .navigation {
-    position: absolute;
+    display: none;
 
+    position: absolute;
     top: 75px;
     left: 0;
 
     width: 100%;
-
-    display: none;
-    flex-direction: column;
-    align-items: center;
-
-    gap: 25px;
     padding: 30px;
 
-    background: rgba(5,8,22,0.98);
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
 
-    border-bottom: 1px solid #00d9ff35;
+    background: rgba(5,8,22,.98);
+    border-bottom: 1px solid #00d9ff45;
 }
 
 .navigation.active {
     display: flex;
 }
 
-
 .hero {
     min-height: auto;
-
     padding: 45px 6% 75px;
 
     flex-direction: column-reverse;
     text-align: center;
-
     gap: 20px;
 }
 
@@ -1052,8 +996,8 @@ background-position: 200% center;
 }
 
 .profile-area {
-    transform: scale(0.85);
-    margin: -25px 0;
+    transform: scale(.82);
+    margin: -30px 0;
 }
 
 .section {
@@ -1070,9 +1014,9 @@ background-position: 200% center;
 
 }
 
-/* =================================
-16. SMALL MOBILE
-================================= */
+/* =====================================
+18. SMALL MOBILE
+===================================== */
 
 @media (max-width: 420px) {
 
@@ -1085,8 +1029,8 @@ background-position: 200% center;
 }
 
 .profile-area {
-    transform: scale(0.72);
-    margin: -50px 0;
+    transform: scale(.70);
+    margin: -55px 0;
 }
 
 .information-grid {
@@ -1101,35 +1045,35 @@ background-position: 200% center;
 
 }
 
-/* =================================
-17. LANDSCAPE MOBILE
-================================= */
+/* =====================================
+19. LANDSCAPE MOBILE
+===================================== */
 
 @media (max-height: 500px) and (orientation: landscape) {
 
 .hero {
     min-height: auto;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 35px;
+    padding-bottom: 35px;
 }
 
 .profile-area {
-    transform: scale(0.7);
-    margin: -50px 0;
+    transform: scale(.65);
+    margin: -60px 0;
 }
 
 }
 
-/* =================================
-18. REDUCED MOTION
-================================= */
+/* =====================================
+20. REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
 *,
 *::before,
 *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
 }
