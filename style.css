@@ -29,12 +29,15 @@ body {
     position: fixed;
     inset: 0;
     z-index: -2;
+
     background:
         linear-gradient(90deg, rgba(12,11,10,0.96), rgba(18,15,13,0.70)),
         url('../assets/background.jpg');
+
     background-size: cover;
     background-position: center;
     transform: scale(1.04);
+
     animation: backgroundZoom 20s ease-in-out infinite alternate;
 }
 
@@ -42,6 +45,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: -1;
+
     background: radial-gradient(circle at 75% 50%, rgba(190,145,90,0.12), transparent 40%);
 }
 
@@ -59,12 +63,15 @@ body {
     width: 100%;
     height: 85px;
     padding: 0 8%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     position: fixed;
     top: 0;
     z-index: 100;
+
     background: rgba(15,14,12,0.55);
     backdrop-filter: blur(15px);
     border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -104,10 +111,12 @@ body {
     min-height: 100svh;
     width: 100%;
     padding: 120px 10% 60px;
+
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 60px;
+
     scroll-margin-top: 0;
     scroll-snap-align: start;
 }
@@ -160,13 +169,17 @@ h1, h2 {
     display: inline-flex;
     align-items: center;
     gap: 20px;
+
     padding: 15px 25px;
     margin-top: 22px;
+
     color: #17130f;
     background: #c9a77a;
+
     text-decoration: none;
     font-size: 13px;
     font-weight: 700;
+
     transition: 0.3s;
 }
 
@@ -187,7 +200,7 @@ h1, h2 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: fadeIn 1.4s ease both;
+
     opacity: 0;
     transition: opacity 0.8s ease;
 }
@@ -197,7 +210,9 @@ h1, h2 {
 .profile-frame {
     width: min(100%, 380px);
     aspect-ratio: 4 / 5;
+
     overflow: hidden;
+
     border: 1px solid rgba(211,176,127,0.45);
     padding: 10px;
     background: rgba(255,255,255,0.03);
@@ -230,7 +245,9 @@ h1, h2 {
     display: flex;
     align-items: center;
     gap: 12px;
+
     margin-top: 50px;
+
     font-size: 10px;
     letter-spacing: 2px;
     color: #91887d;
@@ -244,6 +261,7 @@ h1, h2 {
 .info-list {
     list-style: none;
     margin: 24px 0 0;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 28px;
@@ -274,8 +292,10 @@ h1, h2 {
 .education-card {
     padding: 22px;
     margin-top: 15px;
+
     border-left: 2px solid #c9a77a;
     background: rgba(255,255,255,0.045);
+
     transition: 0.3s;
 }
 
@@ -315,9 +335,7 @@ h1, h2 {
    BIRTHDAY
 ========================= */
 
-.birthday-date {
-    margin-top: 35px;
-}
+.birthday-date { margin-top: 35px; }
 
 .birthday-date > span {
     font-size: 11px;
@@ -343,7 +361,9 @@ h1, h2 {
 blockquote {
     margin-top: 30px;
     padding-left: 20px;
+
     border-left: 2px solid #c9a77a;
+
     color: #d3b995;
     font-family: 'Playfair Display', serif;
     font-style: italic;
@@ -358,8 +378,10 @@ blockquote {
 
 footer {
     padding: 25px 10%;
+
     display: flex;
     justify-content: space-between;
+
     background: #0b0a09;
     color: #8d857b;
     font-size: 12px;
@@ -386,17 +408,6 @@ footer a {
     }
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
 
 /* =========================
    TABLET
@@ -409,17 +420,11 @@ footer a {
         gap: 30px;
     }
 
-    .profile-frame {
-        max-width: 300px;
-    }
+    .profile-frame { max-width: 300px; }
 
-    .navbar {
-        padding: 0 5%;
-    }
+    .navbar { padding: 0 5%; }
 
-    .navbar nav {
-        gap: 15px;
-    }
+    .navbar nav { gap: 15px; }
 }
 
 
@@ -434,9 +439,7 @@ footer a {
         padding: 0 5%;
     }
 
-    .logo {
-        font-size: 14px;
-    }
+    .logo { font-size: 14px; }
 
     .navbar nav {
         gap: 13px;
@@ -458,34 +461,22 @@ footer a {
     .content { order: 1; }
     .profile-area { order: 2; }
 
-    h1, h2 {
-        font-size: clamp(42px, 11vw, 60px);
-    }
+    h1, h2 { font-size: clamp(42px, 11vw, 60px); }
 
-    .content > p {
-        font-size: 13px;
-    }
+    .content > p { font-size: 13px; }
 
-    .profile-frame {
-        width: min(65vw, 260px);
-    }
+    .profile-frame { width: min(65vw, 260px); }
 
     .small-info {
         margin-top: 25px;
         font-size: 8px;
     }
 
-    .photo-caption {
-        font-size: 8px;
-    }
+    .photo-caption { font-size: 8px; }
 
-    .info-list {
-        grid-template-columns: 1fr;
-    }
+    .info-list { grid-template-columns: 1fr; }
 
-    .edu-img {
-        height: 140px;
-    }
+    .edu-img { height: 140px; }
 
     footer {
         padding: 22px 7%;
