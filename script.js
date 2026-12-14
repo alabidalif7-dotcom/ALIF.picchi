@@ -1,82 +1,89 @@
-// ==================================
+// =====================================
 // 01. LOADING SCREEN
-// ==================================
+// =====================================
 
 window.addEventListener("load", function () {
 
 const loader = document.getElementById("loader");
 
 setTimeout(function () {
-
     loader.classList.add("hide");
-
 }, 500);
 
 });
 
-// ==================================
+// Safety fallback if a resource takes too long
+setTimeout(function () {
+
+const loader = document.getElementById("loader");
+
+if (loader) {
+    loader.classList.add("hide");
+}
+
+}, 5000);
+
+// =====================================
 // 02. COPYRIGHT YEAR
-// ==================================
+// =====================================
 
-const yearElement = document.getElementById("year");
+document.getElementById("year").textContent =
+new Date().getFullYear();
 
-yearElement.textContent = new Date().getFullYear();
-
-// ==================================
+// =====================================
 // 03. AUTOMATIC AGE CALCULATOR
-// ==================================
+// =====================================
 
 function calculateAge() {
 
-const birthYear = 2011;
-const birthMonth = 8;
-const birthDay = 30;
-
+const birthDate = new Date(2011, 8, 30);
 const today = new Date();
 
-let age = today.getFullYear() - birthYear;
+let age = today.getFullYear() -
+          birthDate.getFullYear();
 
-const birthdayNotReached =
-    today.getMonth() < birthMonth ||
+const birthdayPending =
+    today.getMonth() < birthDate.getMonth() ||
     (
-        today.getMonth() === birthMonth &&
-        today.getDate() < birthDay
+        today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate()
     );
 
-if (birthdayNotReached) {
+if (birthdayPending) {
     age--;
 }
 
 document.getElementById("age").textContent =
-    age + " Years Old";
+    age + " Years";
 
 }
 
 calculateAge();
 
-// ==================================
+// =====================================
 // 04. TYPING ANIMATION
-// ==================================
+// =====================================
 
-const typingElement = document.getElementById("typing");
+const typingElement =
+document.getElementById("typing");
 
 const words = [
+"Student",
 "Creative Thinker",
 "Technology Lover",
 "Football Fan",
-"Gaming Enthusiast",
 "Digital Explorer"
 ];
 
 let wordIndex = 0;
 let charIndex = 0;
-let isDeleting = false;
+let deleting = false;
 
 function typeEffect() {
 
 const currentWord = words[wordIndex];
 
-if (!isDeleting) {
+if (!deleting) {
 
     typingElement.textContent =
         currentWord.substring(0, charIndex + 1);
@@ -85,10 +92,9 @@ if (!isDeleting) {
 
     if (charIndex === currentWord.length) {
 
-        isDeleting = true;
+        deleting = true;
 
         setTimeout(typeEffect, 1200);
-
         return;
 
     }
@@ -102,7 +108,7 @@ if (!isDeleting) {
 
     if (charIndex === 0) {
 
-        isDeleting = false;
+        deleting = false;
 
         wordIndex =
             (wordIndex + 1) % words.length;
@@ -113,41 +119,46 @@ if (!isDeleting) {
 
 setTimeout(
     typeEffect,
-    isDeleting ? 45 : 100
+    deleting ? 45 : 100
 );
 
 }
 
 typeEffect();
 
-// ==================================
+// =====================================
 // 05. MOBILE NAVIGATION
-// ==================================
+// =====================================
 
-const menuToggle = document.getElementById("menuToggle");
+const menuToggle =
+document.getElementById("menuToggle");
 
-const navigation = document.getElementById("navigation");
+const navigation =
+document.getElementById("navigation");
 
 menuToggle.addEventListener("click", function () {
 
-const isOpen = navigation.classList.toggle("active");
+const opened =
+    navigation.classList.toggle("active");
 
 menuToggle.setAttribute(
     "aria-expanded",
-    isOpen
+    String(opened)
 );
 
-menuToggle.textContent = isOpen ? "✕" : "☰";
+menuToggle.textContent =
+    opened ? "✕" : "☰";
 
 });
 
-// ==================================
-// 06. CLOSE MENU AFTER CLICK
-// ==================================
+// =====================================
+// 06. CLOSE MOBILE MENU
+// =====================================
 
-const navLinks = document.querySelectorAll(".navigation a");
+const navigationLinks =
+document.querySelectorAll(".navigation a");
 
-navLinks.forEach(function (link) {
+navigationLinks.forEach(function (link) {
 
 link.addEventListener("click", function () {
 
@@ -164,16 +175,61 @@ link.addEventListener("click", function () {
 
 });
 
-// ==================================
-// 07. VIDEO FALLBACK
-// ==================================
+// =====================================
+// 07. PROFILE IMAGE FALLBACK
+// =====================================
 
-const backgroundVideo = document.querySelector(
-".video-background video"
+const profileImage =
+document.getElementById("profileImage");
+
+const profileFallback =
+document.getElementById("profileFallback");
+
+function showProfileFallback() {
+
+profileImage.style.display = "none";
+profileFallback.style.display = "flex";
+
+}
+
+profileImage.addEventListener(
+"error",
+showProfileFallback
 );
+
+if (
+profileImage.complete &&
+profileImage.naturalWidth === 0
+) {
+showProfileFallback();
+}
+
+// =====================================
+// 08. BACKGROUND VIDEO
+// =====================================
+
+const backgroundVideo =
+document.querySelector(".video-background video");
 
 backgroundVideo.addEventListener("error", function () {
 
-console.log("Background video could not be loaded.");
+console.warn(
+    "Background video unavailable. Dark background remains active."
+);
 
 });
+
+// Try autoplay when supported
+const playPromise = backgroundVideo.play();
+
+if (playPromise !== undefined) {
+
+playPromise.catch(function () {
+
+    console.log(
+        "Video autoplay is unavailable on this device."
+    );
+
+});
+
+}
