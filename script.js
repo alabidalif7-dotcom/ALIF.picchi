@@ -1,41 +1,46 @@
-// =============================
-// PAGE LOADER
-// =============================
+// ==================================
+// 01. LOADING SCREEN
+// ==================================
 
-window.addEventListener("load", () => {
+window.addEventListener("load", function () {
 
 const loader = document.getElementById("loader");
 
-setTimeout(() => {
+setTimeout(function () {
+
     loader.classList.add("hide");
-}, 700);
+
+}, 500);
 
 });
 
-// =============================
-// DYNAMIC YEAR
-// =============================
+// ==================================
+// 02. COPYRIGHT YEAR
+// ==================================
 
-document.getElementById("year").textContent =
-new Date().getFullYear();
+const yearElement = document.getElementById("year");
 
-// =============================
-// AGE CALCULATOR
-// =============================
+yearElement.textContent = new Date().getFullYear();
+
+// ==================================
+// 03. AUTOMATIC AGE CALCULATOR
+// ==================================
 
 function calculateAge() {
 
-const birthDate = new Date(2011, 8, 30);
+const birthYear = 2011;
+const birthMonth = 8;
+const birthDay = 30;
+
 const today = new Date();
 
-let age =
-    today.getFullYear() - birthDate.getFullYear();
+let age = today.getFullYear() - birthYear;
 
 const birthdayNotReached =
-    today.getMonth() < birthDate.getMonth() ||
+    today.getMonth() < birthMonth ||
     (
-        today.getMonth() === birthDate.getMonth() &&
-        today.getDate() < birthDate.getDate()
+        today.getMonth() === birthMonth &&
+        today.getDate() < birthDay
     );
 
 if (birthdayNotReached) {
@@ -49,9 +54,9 @@ document.getElementById("age").textContent =
 
 calculateAge();
 
-// =============================
-// TYPING ANIMATION
-// =============================
+// ==================================
+// 04. TYPING ANIMATION
+// ==================================
 
 const typingElement = document.getElementById("typing");
 
@@ -59,43 +64,45 @@ const words = [
 "Creative Thinker",
 "Technology Lover",
 "Football Fan",
-"Gaming Enthusiast"
+"Gaming Enthusiast",
+"Digital Explorer"
 ];
 
 let wordIndex = 0;
-let characterIndex = 0;
-let deleting = false;
+let charIndex = 0;
+let isDeleting = false;
 
-function typingAnimation() {
+function typeEffect() {
 
 const currentWord = words[wordIndex];
 
-if (!deleting) {
+if (!isDeleting) {
 
     typingElement.textContent =
-        currentWord.substring(0, characterIndex + 1);
+        currentWord.substring(0, charIndex + 1);
 
-    characterIndex++;
+    charIndex++;
 
-    if (characterIndex === currentWord.length) {
+    if (charIndex === currentWord.length) {
 
-        deleting = true;
+        isDeleting = true;
 
-        setTimeout(typingAnimation, 1200);
+        setTimeout(typeEffect, 1200);
 
         return;
+
     }
 
 } else {
 
     typingElement.textContent =
-        currentWord.substring(0, characterIndex - 1);
+        currentWord.substring(0, charIndex - 1);
 
-    characterIndex--;
+    charIndex--;
 
-    if (characterIndex === 0) {
+    if (charIndex === 0) {
 
-        deleting = false;
+        isDeleting = false;
 
         wordIndex =
             (wordIndex + 1) % words.length;
@@ -105,44 +112,68 @@ if (!deleting) {
 }
 
 setTimeout(
-    typingAnimation,
-    deleting ? 45 : 100
+    typeEffect,
+    isDeleting ? 45 : 100
 );
 
 }
 
-typingAnimation();
+typeEffect();
 
-// =============================
-// MOBILE NAVIGATION
-// =============================
+// ==================================
+// 05. MOBILE NAVIGATION
+// ==================================
 
-const menuToggle =
-document.getElementById("menuToggle");
+const menuToggle = document.getElementById("menuToggle");
 
-const navigation =
-document.getElementById("navigation");
+const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
+menuToggle.addEventListener("click", function () {
 
 const isOpen = navigation.classList.toggle("active");
 
-menuToggle.setAttribute("aria-expanded", isOpen);
+menuToggle.setAttribute(
+    "aria-expanded",
+    isOpen
+);
 
 menuToggle.textContent = isOpen ? "✕" : "☰";
 
 });
 
-document.querySelectorAll(".navigation a").forEach(link => {
+// ==================================
+// 06. CLOSE MENU AFTER CLICK
+// ==================================
 
-link.addEventListener("click", () => {
+const navLinks = document.querySelectorAll(".navigation a");
+
+navLinks.forEach(function (link) {
+
+link.addEventListener("click", function () {
 
     navigation.classList.remove("active");
 
-    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
 
     menuToggle.textContent = "☰";
 
 });
+
+});
+
+// ==================================
+// 07. VIDEO FALLBACK
+// ==================================
+
+const backgroundVideo = document.querySelector(
+".video-background video"
+);
+
+backgroundVideo.addEventListener("error", function () {
+
+console.log("Background video could not be loaded.");
 
 });
